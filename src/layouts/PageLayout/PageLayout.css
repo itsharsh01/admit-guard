@@ -1,0 +1,16 @@
+.page-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-layout__main {
+  flex: 1;
+  padding-block: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .page-layout__main {
+    padding-block: var(--space-2xl);
+  }
+}

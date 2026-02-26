@@ -1,0 +1,31 @@
+.home-view {
+  max-width: 42rem;
+}
+
+.home-view__heading {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+}
+
+.home-view__text {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.home-view__text--muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.home-view__text code {
+  padding: var(--space-2xs) var(--space-xs);
+  background: var(--color-border);
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.home-view .card {
+  margin: 0;
+}

@@ -1,0 +1,113 @@
+.upload-data-view__header {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.upload-data-view__title {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.upload-data-view__title::after {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 2px;
+  margin-top: var(--space-sm);
+}
+
+.upload-data-view__subtitle {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  max-width: 52ch;
+}
+
+.upload-data-view__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.upload-data-view__file-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.upload-data-view__card {
+  max-width: none;
+}
+
+.upload-data-view__form {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .upload-data-view__form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.upload-data-view__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Full width for long fields on desktop */
+.upload-data-view__field:nth-child(1),
+.upload-data-view__field:nth-child(2),
+.upload-data-view__field:nth-child(10) {
+  grid-column: 1 / -1;
+}
+
+.upload-data-view__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.upload-data-view__rule {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.upload-data-view__input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-base);
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  min-height: var(--touch-min);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.upload-data-view__input:hover {
+  border-color: var(--color-text-muted);
+}
+
+.upload-data-view__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.upload-data-view__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
