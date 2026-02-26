@@ -36,6 +36,35 @@
   outline-offset: 4px;
 }
 
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.navbar__theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius-sm);
+  color: var(--nav-text);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar__theme-btn:hover,
+.navbar__theme-btn:focus-visible {
+  background: var(--nav-hover);
+  border-color: var(--nav-border);
+  color: var(--nav-active-text);
+  outline: none;
+}
+
 .navbar__toggle {
   display: flex;
   align-items: center;
@@ -88,6 +117,13 @@
   overflow: hidden;
   opacity: 0;
   transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .navbar__right {
+    flex: 1;
+    justify-content: flex-end;
+  }
 }
 
 .navbar__menu--open {

@@ -70,6 +70,38 @@
   --nav-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
+/* Dark mode */
+[data-theme="dark"] {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.25);
+
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-surface: #1e293b;
+  --color-border: #334155;
+  --color-border-light: #475569;
+  --color-primary: #38bdf8;
+  --color-primary-hover: #7dd3fc;
+  --color-primary-light: #0c4a6e;
+  --color-background: #0f172a;
+  --color-background-warm: #1e293b;
+  --color-success: #34d399;
+  --color-success-bg: #064e3b;
+  --color-warning: #fbbf24;
+
+  --nav-bg: #0f172a;
+  --nav-text: #f1f5f9;
+  --nav-text-muted: #94a3b8;
+  --nav-hover: #1e293b;
+  --nav-active-bg: #0c4a6e;
+  --nav-active-text: #38bdf8;
+  --nav-border: #1e293b;
+  --nav-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
 @media (min-width: 768px) {
   :root {
     --container-padding: var(--space-xl);

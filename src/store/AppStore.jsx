@@ -8,12 +8,19 @@ import { createContext, useContext, useCallback, useMemo, useState, useEffect } 
 
 const STORAGE_KEY = 'admit-guard-mvp'
 
+function getSystemTheme() {
+  if (typeof window === 'undefined') return 'light'
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 function loadFromStorage() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? JSON.parse(raw) : {}
+    const data = raw ? JSON.parse(raw) : {}
+    if (data.theme == null) data.theme = getSystemTheme()
+    return data
   } catch {
-    return {}
+    return { theme: getSystemTheme() }
   }
 }
 
