@@ -25,8 +25,20 @@
   min-height: var(--touch-min);
   display: inline-flex;
   align-items: center;
+  gap: var(--space-sm);
   letter-spacing: -0.02em;
   transition: color 0.2s ease;
+}
+
+.navbar__logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.navbar__brand-text {
+  white-space: nowrap;
 }
 
 .navbar__brand:hover,

@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import { AppStoreProvider } from './store'
+import { FieldsConfigProvider, FieldsConfigGate } from './contexts/FieldsConfigContext'
 import { ThemeSync } from './components'
 import { AppLayout } from './layouts'
 import DashboardView from './views/DashboardView'
@@ -11,14 +12,18 @@ export default function App() {
   return (
     <AppStoreProvider>
       <ThemeSync />
-      <Routes>
-        <Route element={<AppLayout />}>
-          <Route path="/" element={<DashboardView />} />
-          <Route path="/upload" element={<UploadDataView />} />
-          <Route path="/view" element={<ViewDataView />} />
-          <Route path="/developers" element={<DevelopersView />} />
-        </Route>
-      </Routes>
+      <FieldsConfigProvider>
+        <FieldsConfigGate>
+          <Routes>
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<DashboardView />} />
+              <Route path="/upload" element={<UploadDataView />} />
+              <Route path="/view" element={<ViewDataView />} />
+              <Route path="/developers" element={<DevelopersView />} />
+            </Route>
+          </Routes>
+        </FieldsConfigGate>
+      </FieldsConfigProvider>
     </AppStoreProvider>
   )
 }

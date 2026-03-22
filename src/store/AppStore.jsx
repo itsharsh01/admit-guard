@@ -18,9 +18,13 @@ function loadFromStorage() {
     const raw = localStorage.getItem(STORAGE_KEY)
     const data = raw ? JSON.parse(raw) : {}
     if (data.theme == null) data.theme = getSystemTheme()
+    if (!Array.isArray(data.admissionRecords)) data.admissionRecords = []
+    if (!Array.isArray(data.customFields)) data.customFields = []
+    if (data.fieldOverrides != null && typeof data.fieldOverrides !== 'object') data.fieldOverrides = {}
+    if (data.fieldOverrides == null) data.fieldOverrides = {}
     return data
   } catch {
-    return { theme: getSystemTheme() }
+    return { theme: getSystemTheme(), admissionRecords: [], customFields: [], fieldOverrides: {} }
   }
 }
 

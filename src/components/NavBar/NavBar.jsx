@@ -27,6 +27,15 @@ function MoonIcon() {
   )
 }
 
+function LogoIcon() {
+  return (
+    <svg className="navbar__logo" viewBox="0 0 32 32" fill="none" aria-hidden>
+      <path d="M16 2L4 8v8c0 6.5 5.2 11.8 12 13 6.8-1.2 12-6.5 12-13V8L16 2z" fill="currentColor" opacity="0.9" />
+      <path d="M14 18l-3-3 1.4-1.4L14 15.2l5.6-5.6L21 11l-7 7z" fill="currentColor" />
+    </svg>
+  )
+}
+
 export default function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
@@ -47,21 +56,11 @@ export default function NavBar() {
     <nav className="navbar" role="navigation" aria-label="Main">
       <div className="navbar__inner container">
         <NavLink to="/" className="navbar__brand" onClick={closeMenu} end>
-          Admit Guard
+          <LogoIcon />
+          <span className="navbar__brand-text">Admit Guard</span>
         </NavLink>
 
         <div className="navbar__right">
-          {store && (
-            <button
-              type="button"
-              className="navbar__theme-btn"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            >
-              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-            </button>
-          )}
           <button
             type="button"
             className="navbar__toggle"
@@ -76,21 +75,32 @@ export default function NavBar() {
             id="navbar-menu"
             className={`navbar__menu ${menuOpen ? 'navbar__menu--open' : ''}`}
           >
-          {NAV_ITEMS.map(({ to, label, end }) => (
-            <li key={to} className="navbar__item">
-              <NavLink
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  `navbar__link ${isActive ? 'navbar__link--active' : ''}`
-                }
-                onClick={closeMenu}
-              >
-                {label}
-              </NavLink>
-            </li>
-          ))}
+            {NAV_ITEMS.map(({ to, label, end }) => (
+              <li key={to} className="navbar__item">
+                <NavLink
+                  to={to}
+                  end={end}
+                  className={({ isActive }) =>
+                    `navbar__link ${isActive ? 'navbar__link--active' : ''}`
+                  }
+                  onClick={closeMenu}
+                >
+                  {label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
+          {store && (
+            <button
+              type="button"
+              className="navbar__theme-btn"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            >
+              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+            </button>
+          )}
         </div>
       </div>
     </nav>
